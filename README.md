@@ -60,9 +60,21 @@ visible. Re-running it does not retrain anything; it reads the result files in `
 
 The dataset is **not** included. Download *bone fracture detection v4* (YOLOv8 format) from
 Roboflow Universe and place it at `Bone Fracture/bone fracture detection.v4-v4.yolov8/` next to
-the notebook. Then see the first cell of the notebook for environment setup. Retraining needs an
-NVIDIA GPU; reading the notebook and using the tester does not. The training scripts resolve
-paths relative to the repo, but I have not re-run them since moving them here.
+the notebook. Then:
+
+```
+conda env create -f Bone-fracture-environment.yml     # or see the first cell of the notebook
+conda activate bone-fracture
+python training_scripts/build_dataset.py              # builds prepared/yolo_clean and yolo_leaky from the manifest
+jupyter nbconvert --to notebook --execute Bone_Fracture_EDA.ipynb
+```
+
+Tested on WSL2 (Python 3.11, ultralytics 8.4.150, torch 2.6.0): the notebook ran start to
+finish with no errors in under a minute, regenerated the committed split manifest unchanged,
+and reproduced the headline numbers (0.2264, 0.7173, 3.17x, 0.1955 ± 0.0209). The rest of
+the training scripts (`benchmark.py` onward) retrain and need an NVIDIA GPU; their paths now
+resolve relative to the repo, but I have not re-run the retraining since moving them here.
+Reading the notebook and using the tester needs no GPU.
 
 ## Data and credit
 
