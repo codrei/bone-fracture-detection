@@ -54,6 +54,7 @@ visible. Re-running it does not retrain anything; it reads the result files in `
 | `training_scripts/` | The scripts that produced every result (see its README for the order) |
 | `prepared/` | Split manifest, excluded images, and `runs/` (result JSON/CSV, curves, confusion matrices, the 5 MB selected model `best.pt`) |
 | `desktop/` | tkinter tester |
+| `demo/` | Browser demo: the model exported to ONNX and run client-side with ONNX Runtime Web. Static files, nothing is uploaded. Serve the folder with any static server (e.g. `python -m http.server`). Checked against the Python pipeline on 11 sample images: same detections, same boxes, about 0.2 s per image. |
 | `Bone-fracture-environment.yml` | Conda environment (Python 3.11, torch 2.6.0+cu124, ultralytics 8.4.150) |
 
 ## Running it

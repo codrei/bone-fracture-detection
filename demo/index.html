@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bone fracture detection: try the model in your browser</title>
+  <meta name="description" content="A YOLO11n fracture detector running entirely in your browser. Try it on sample X-rays or your own image, and see exactly how often it is wrong." />
+  <meta name="theme-color" content="#f7f7f2" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap top">
+    <p class="eyebrow">Marco Andrei R. Belen · CS Elective 1 project</p>
+    <h1>Bone fracture detection: try the model</h1>
+    <p class="lede">
+      A small YOLO11n detector, running <strong>in your browser</strong>. Pick a sample X-ray or open your own.
+      Red boxes are what the model found; green dashed boxes are what a human annotated.
+    </p>
+  </header>
+
+  <main class="wrap">
+    <section class="card notice" aria-labelledby="read-first">
+      <h2 id="read-first">Read this first</h2>
+      <ul>
+        <li><strong>This is a study of method, not a medical tool.</strong> On the held-out test set the model scores mAP@50 <strong>0.23</strong> and misses about <strong>three fractures in four</strong>. Do not use it to diagnose anything.</li>
+        <li><strong>Your image stays on your device.</strong> The model runs locally; nothing is uploaded. Please still do not open real patient images.</li>
+        <li>The samples below are picked to show both hits and misses, so you can see the failures too.</li>
+      </ul>
+    </section>
+
+    <section class="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h">Try it</h2>
+
+      <div class="stage card">
+        <canvas id="view" width="512" height="384" role="img" aria-label="X-ray with detected fractures drawn as boxes"></canvas>
+        <p id="empty" class="empty">Choose a sample below to start.</p>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="controls">
+        <div class="field">
+          <label for="conf">Confidence threshold: <output id="confOut">0.18</output></label>
+          <input id="conf" type="range" min="0.05" max="0.9" step="0.01" value="0.18" />
+          <p class="hint">Lower finds more but adds false alarms. 0.18 is the F1-optimal value from the notebook.</p>
+        </div>
+        <label class="check"><input id="showGt" type="checkbox" checked /> Show the human annotation (green)</label>
+      </div>
+
+      <div class="actions">
+        <button id="run" class="btn btn-primary" type="button" disabled>Run the model (loads about 25 MB the first time)</button>
+        <label class="btn btn-secondary file">
+          Open my own image
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" />
+        </label>
+      </div>
+
+      <div id="summary" class="summary card" hidden></div>
+      <ol id="list" class="list"></ol>
+
+      <h3 class="thumbs-h">Sample X-rays (from the held-out test set)</h3>
+      <div id="thumbs" class="thumbs" role="list"></div>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is behind it</h2>
+      <p>
+        The interesting part of this project is the data. The public version of this dataset puts copies of the same X-ray in
+        both the training and test sets. I rebuilt the split so no image appears on both sides, and measured what the leak was worth:
+        the same model scores <strong>0.72</strong> on the leaky split and <strong>0.23</strong> on the honest one, a 3.2x inflation.
+        This demo uses the honest model.
+      </p>
+      <p>
+        <a href="https://github.com/codrei/bone-fracture-detection">Code, notebook and results on GitHub</a> ·
+        <a href="https://marcobelen.vercel.app">Marco's portfolio</a>
+      </p>
+      <p class="credit">
+        Dataset: <em>bone fracture detection v4</em> on Roboflow Universe, CC BY 4.0. Model: Ultralytics YOLO11n, exported to ONNX and run with
+        ONNX Runtime Web (MIT). Detections here use a square 512 px letterbox and the same non-maximum suppression settings as the notebook.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
