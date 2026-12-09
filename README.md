@@ -3,6 +3,8 @@
 CS Elective 1 project by Marco Andrei R. Belen (individual). Detects fractures in X-ray images
 with YOLO and tells you how far to trust the numbers.
 
+**[Try the model in your browser](https://bone-fracture-demo.vercel.app)**: no install, nothing uploaded.
+
 **The main finding is about the data, not the model.** The public Roboflow split of this dataset
 puts augmented copies of the same X-ray in train and test. I measured what that is worth:
 
