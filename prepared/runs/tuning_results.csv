@@ -1,0 +1,6 @@
+config,lr0,optimizer,pretrained,mAP50,mAP50_95,precision,recall,train_min
+lr0.01_SGD,0.01,SGD,True,0.1578,0.0499,0.2063,0.2136,16.6
+lr0.005_SGD,0.005,SGD,True,0.2057,0.0679,0.278,0.2187,16.6
+lr0.001_AdamW,0.001,AdamW,True,0.1628,0.0532,0.2423,0.2439,20.5
+lr0.0005_AdamW,0.0005,AdamW,True,0.1697,0.053,0.2371,0.237,18.1
+scratch_no_pretrain,0.01,SGD,False,0.0366,0.0101,0.1272,0.0654,17.1

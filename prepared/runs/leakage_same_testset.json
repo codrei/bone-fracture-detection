@@ -1,0 +1,17 @@
+{
+  "clean-trained (honest)": {
+    "mAP50": 0.2264,
+    "mAP50_95": 0.097,
+    "precision": 0.3403,
+    "recall": 0.2509
+  },
+  "leaky-trained (saw 91% of these sources)": {
+    "mAP50": 0.7173,
+    "mAP50_95": 0.4215,
+    "precision": 0.735,
+    "recall": 0.6458
+  },
+  "inflation_mAP50": 0.4909,
+  "inflation_factor": 3.17,
+  "note": "Both evaluated on the identical clean test set (620 imgs, 353 objects). Leaky model trained on original Roboflow split, which contains source images for 565/620 (91.1%) of this test set."
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "image_size": 512,
+  "class_names": [
+    "elbow positive",
+    "fingers positive",
+    "forearm positive",
+    "humerus positive",
+    "shoulder positive",
+    "wrist positive"
+  ],
+  "merged_classes": "class 3 (humerus fracture) merged into class 4 (humerus)",
+  "train_mean": 0.2137,
+  "train_std": 0.2099,
+  "split_sizes": {
+    "train": 2812,
+    "valid": 596,
+    "test": 620
+  },
+  "grouped_by": "source name (text before .rf. in the filename)",
+  "excluded_images": 120
+}

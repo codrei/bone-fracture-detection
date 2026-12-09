@@ -1,0 +1,46 @@
+{
+  "model": "YOLO11n",
+  "epochs": 40,
+  "patience": 0,
+  "train_min": 19.7,
+  "leaky_test": {
+    "mAP50": 0.2397,
+    "mAP50_95": 0.0927,
+    "precision": 0.2842,
+    "recall": 0.321,
+    "per_class": {
+      "elbow positive": {
+        "AP50": 0.0974,
+        "recall": 0.1765
+      },
+      "fingers positive": {
+        "AP50": 0.1086,
+        "recall": 0.1677
+      },
+      "forearm positive": {
+        "AP50": 0.4124,
+        "recall": 0.4286
+      },
+      "humerus positive": {
+        "AP50": 0.4766,
+        "recall": 0.4667
+      },
+      "shoulder positive": {
+        "AP50": 0.2712,
+        "recall": 0.3529
+      },
+      "wrist positive": {
+        "AP50": 0.0719,
+        "recall": 0.3333
+      }
+    }
+  },
+  "clean_test": {
+    "mAP50": 0.2264,
+    "mAP50_95": 0.097,
+    "precision": 0.3403,
+    "recall": 0.2509
+  },
+  "inflation_mAP50": 0.0133,
+  "inflation_factor": 1.06
+}

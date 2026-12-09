@@ -1,0 +1,124 @@
+{
+  "model": "YOLO11n",
+  "epochs": 150,
+  "batch": 16,
+  "imgsz": 512,
+  "clean_train_min": 24.0,
+  "clean_val": {
+    "mAP50": 0.1551,
+    "mAP50_95": 0.0572,
+    "precision": 0.213,
+    "recall": 0.252,
+    "per_class": {
+      "elbow positive": {
+        "AP50": 0.0525,
+        "precision": 0.095,
+        "recall": 0.0735
+      },
+      "fingers positive": {
+        "AP50": 0.1059,
+        "precision": 0.1097,
+        "recall": 0.314
+      },
+      "forearm positive": {
+        "AP50": 0.3141,
+        "precision": 0.2475,
+        "recall": 0.5
+      },
+      "humerus positive": {
+        "AP50": 0.2354,
+        "precision": 0.3559,
+        "recall": 0.2222
+      },
+      "shoulder positive": {
+        "AP50": 0.0542,
+        "precision": 0.077,
+        "recall": 0.25
+      },
+      "wrist positive": {
+        "AP50": 0.1687,
+        "precision": 0.3929,
+        "recall": 0.1522
+      }
+    }
+  },
+  "clean_test": {
+    "mAP50": 0.1666,
+    "mAP50_95": 0.0558,
+    "precision": 0.244,
+    "recall": 0.2444,
+    "per_class": {
+      "elbow positive": {
+        "AP50": 0.0585,
+        "precision": 0.2324,
+        "recall": 0.1244
+      },
+      "fingers positive": {
+        "AP50": 0.0983,
+        "precision": 0.1093,
+        "recall": 0.2738
+      },
+      "forearm positive": {
+        "AP50": 0.177,
+        "precision": 0.2976,
+        "recall": 0.26
+      },
+      "humerus positive": {
+        "AP50": 0.4286,
+        "precision": 0.3691,
+        "recall": 0.45
+      },
+      "shoulder positive": {
+        "AP50": 0.155,
+        "precision": 0.1355,
+        "recall": 0.2812
+      },
+      "wrist positive": {
+        "AP50": 0.0823,
+        "precision": 0.3201,
+        "recall": 0.0769
+      }
+    }
+  },
+  "leaky_train_min": 36.8,
+  "leaky_test": {
+    "mAP50": 0.2455,
+    "mAP50_95": 0.0823,
+    "precision": 0.323,
+    "recall": 0.2659,
+    "per_class": {
+      "elbow positive": {
+        "AP50": 0.1117,
+        "precision": 0.1718,
+        "recall": 0.1176
+      },
+      "fingers positive": {
+        "AP50": 0.1407,
+        "precision": 0.346,
+        "recall": 0.1852
+      },
+      "forearm positive": {
+        "AP50": 0.4086,
+        "precision": 0.5488,
+        "recall": 0.3571
+      },
+      "humerus positive": {
+        "AP50": 0.4446,
+        "precision": 0.5312,
+        "recall": 0.5333
+      },
+      "shoulder positive": {
+        "AP50": 0.1738,
+        "precision": 0.2308,
+        "recall": 0.2353
+      },
+      "wrist positive": {
+        "AP50": 0.1936,
+        "precision": 0.1095,
+        "recall": 0.1667
+      }
+    }
+  },
+  "inflation_mAP50": 0.0789,
+  "inflation_factor": 1.47
+}

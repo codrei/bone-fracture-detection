@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# dataset and generated image trees are not committed (see README)
+Bone Fracture/
+prepared/yolo_clean/
+prepared/yolo_leaky/

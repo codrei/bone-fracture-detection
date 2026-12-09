@@ -1,0 +1,18 @@
+{
+  "model": "RT-DETR-l",
+  "status": "abandoned",
+  "epochs_completed": 3,
+  "epochs_planned": 40,
+  "sec_per_epoch": 183,
+  "sec_per_epoch_yolo11n": 25,
+  "slowdown_vs_yolo11n": "7.3x",
+  "projected_total_min": 124,
+  "mAP50_at_stop": 0.0381,
+  "mAP50_95_at_stop": 0.0137,
+  "gpu_mem_MiB": 6534,
+  "gpu_mem_MiB_yolo_models": 4700,
+  "batch": 8,
+  "batch_yolo_models": 16,
+  "reason": "7.3x slower per epoch than YOLO11n and raised host memory pressure from 0.00 to 0.76 against an 8GB WSL2 cap. Stopped at epoch 3/40 as a deliberate resource decision, not a failure of the model.",
+  "caveat": "3 epochs is far too few to judge accuracy. The 0.0381 mAP50 is NOT evidence RT-DETR is weak - DETR-family models are known to converge slowly. This entry records a practical constraint, not a fair accuracy comparison."
+}
