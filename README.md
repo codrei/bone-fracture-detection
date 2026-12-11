@@ -5,7 +5,7 @@ with YOLO and tells you how far to trust the numbers.
 
 **[Try the model in your browser](https://bone-fracture-demo.vercel.app)**: no install, nothing uploaded.
 
-**The main finding is about the data, not the model.** The public Roboflow split of this dataset
+**The main finding is about the data, not the model.** The dataset's own public train/test split
 puts augmented copies of the same X-ray in train and test. I measured what that is worth:
 
 | Same model family, same 620 clean test images | mAP@50 | Recall |
@@ -61,8 +61,8 @@ visible. Re-running it does not retrain anything; it reads the result files in `
 
 ## Running it
 
-The dataset is **not** included. Download *bone fracture detection v4* (YOLOv8 format) from
-Roboflow Universe and place it at `Bone Fracture/bone fracture detection.v4-v4.yolov8/` next to
+The dataset is **not** included. Download *bone fracture detection* (YOLOv8 format, version 4) from
+[Kaggle](https://www.kaggle.com/datasets/pkdarabi/bone-fracture-detection-computer-vision-project) (a copy of the [Roboflow Universe original](https://universe.roboflow.com/veda/bone-fracture-detection-daoon/dataset/4)) and place it at `Bone Fracture/bone fracture detection.v4-v4.yolov8/` next to
 the notebook. Then:
 
 ```
@@ -81,7 +81,7 @@ Reading the notebook and using the tester needs no GPU.
 
 ## Data and credit
 
-Dataset: *bone fracture detection v4* on Roboflow Universe, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes I made: I rebuilt its train, validation and test split to remove duplicate images (see above). Models: Ultralytics
+Dataset: [*bone fracture detection*, version 4](https://universe.roboflow.com/veda/bone-fracture-detection-daoon/dataset/4) by "veda" on Roboflow Universe, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I used the copy posted on Kaggle by Parisa Karimi Darabi ([link](https://www.kaggle.com/datasets/pkdarabi/bone-fracture-detection-computer-vision-project)). Changes I made: I rebuilt its train, validation and test split to remove duplicate images (see above). Models: Ultralytics
 YOLO (YOLO11n, YOLOv8, RT-DETR).
 
 ## License
