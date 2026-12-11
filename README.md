@@ -81,8 +81,12 @@ Reading the notebook and using the tester needs no GPU.
 
 ## Data and credit
 
-Dataset: *bone fracture detection v4* on Roboflow Universe, licensed CC BY 4.0. Models: Ultralytics
+Dataset: *bone fracture detection v4* on Roboflow Universe, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes I made: I rebuilt its train, validation and test split to remove duplicate images (see above). Models: Ultralytics
 YOLO (YOLO11n, YOLOv8, RT-DETR).
+
+## License
+
+AGPL-3.0, because this code uses Ultralytics YOLO, which is AGPL-3.0. See `LICENSE`. The dataset keeps its own CC BY 4.0 license.
 
 ## Author
 
